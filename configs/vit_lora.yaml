@@ -1,0 +1,54 @@
+experiment_name: vit_b16_lora
+
+model:
+  name: vit_b16_lora
+  backbone: google/vit-base-patch16-224-in21k
+  num_classes: 14
+  dropout: 0.1
+  lora_r: 8
+  lora_alpha: 16
+  lora_dropout: 0.05
+  lora_target_modules:
+    - query
+    - value
+  bias: none
+
+data:
+  data_dir: ./data/nih_chestxray
+  image_size: 224
+  batch_size: 32
+  num_workers: 8
+  train_frac: 0.7
+  val_frac: 0.1
+  test_frac: 0.2
+  use_augmentation: true
+  normalize_mean: [0.5, 0.5, 0.5]
+  normalize_std:  [0.5, 0.5, 0.5]
+
+training:
+  epochs: 20
+  optimizer: adamw
+  lr: 5.0e-5
+  weight_decay: 1.0e-4
+  scheduler: cosine_annealing
+  warmup_epochs: 1
+  patience: 5
+  gradient_clip: 1.0
+  mixed_precision: true
+  accumulate_grad_batches: 2
+
+loss:
+  name: focal
+  focal_gamma: 2.0
+  focal_alpha: 0.25
+
+evaluation:
+  k_folds: 5
+  compute_calibration: true
+  compute_shap: false
+  gradcam_layer: vit.encoder.layer.11.output
+
+paths:
+  checkpoint_dir: ./outputs/checkpoints/vit_lora
+  results_dir:    ./outputs/results/vit_lora
+  plots_dir:      ./outputs/plots/vit_lora

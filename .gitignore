@@ -1,0 +1,21 @@
+# Data (too large for git)
+data/nih_chestxray/images/
+data/nih_chestxray/*.tar.gz
+data/chexpert/
+
+# Outputs
+outputs/checkpoints/
+outputs/results/tensorboard/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Misc
+.env
+*.DS_Store

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "chest-xray-diagnosis"
+version = "1.0.0"
+description = "Multi-label chest X-ray diagnosis with fine-tuned vision models"
+requires-python = ">=3.10"
+readme = "README.md"
+
+[project.scripts]
+chest-train    = "scripts.train:app"
+chest-evaluate = "scripts.evaluate:app"
+chest-gradcam  = "scripts.run_gradcam:app"
+chest-api      = "api.server:app"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
